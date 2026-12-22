@@ -42,6 +42,8 @@ def validate(entry: str) -> str:
         )
     if entry != entry.strip():
         raise ValueError("entry must not have surrounding whitespace")
+    if "\t" in entry:
+        raise ValueError("entry must not contain tab characters")
     return entry
 
 
