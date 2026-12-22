@@ -36,8 +36,12 @@ def validate(entry: str) -> str:
         raise ValueError("entry must not be empty")
     if "\n" in entry or "\r" in entry:
         raise ValueError("entry must be exactly one line")
-    if len(entry) > MAX_CHARS:
-        raise ValueError(f"entry is {len(entry)} chars, limit is {MAX_CHARS}")
+    if len(entry) < MIN_CHARS or len(entry) > MAX_CHARS:
+        raise ValueError(
+            f"entry is {len(entry)} chars, allowed {MIN_CHARS}-{MAX_CHARS}"
+        )
+    if entry != entry.strip():
+        raise ValueError("entry must not have surrounding whitespace")
     return entry
 
 
